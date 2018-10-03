@@ -4,6 +4,7 @@
 
 :zap:**_Scripts_**
 - `generateYepRunInfoFromPEGR.py`
+- `createRunInfoFromSampleId.py`
 - `runYepQCVIZ.py`
 - `downloadResults.py`
 
@@ -42,6 +43,39 @@ Terminal Output:
     DONE !
 
 ```
+
+- `createRunInfoFromSampleId.py` is an alternative to create the `yepRunInfo.csv` file for yepQcViz pipeline. It takes a text file containing PEGR sample ids as input (one per each line). It uses PEGR API for FRANCLINE, to retrieve required data. Currently the script screens for `sacCer3_cegr` before making the run info file.
+
+```
+Usage:
+
+    python createRunInfoFromSampleId.py samplelist.txt
+
+Terminal Output:
+
+    Making the API CALL to FRANCLINE per sample !    
+    INFO : 
+    Success! Accepted filters:
+    preferredOnly: true 
+    id: 15215 
+   
+    INFO : 
+    Success! Accepted filters:
+    preferredOnly: true 
+    id: 15216 
+   
+    INFO : 
+    Success! Accepted filters:
+    preferredOnly: true 
+    id: 15217 
+   
+    Creating the yepQcViz run info file !   
+
+    Run Info File has 3 yeast samples !    
+    DONE !    
+
+```
+
 
 - `runYepQCVIZ.py` is the primary script that does all the heavy lifting. It parses the `yepQcViz.cfg` and `yepRunInfo.csv` to create necessary libraries, histories and loads each sample history with appropriate datasets. Once all the datasets are loaded, it invokes the GALAXY workflow using the GALAXY API key for your GALAXY admin user. Assuming that the workflow is set up with all the required tools on your GALAXY server. After invoking the workflow on all samples in the `yepRunInfo.csv` file, it creates a `workflowInfo.csv` file which can be used for downloading pre-defined datasets from the sample histories using `downloadResults.py`.
 
