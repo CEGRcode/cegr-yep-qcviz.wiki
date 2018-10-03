@@ -56,14 +56,15 @@ Terminal Output:
    Connected to GALAXY at : http://chipexo-gw.aci.ics.psu.edu:8080    
 
     Creating Libraries and histories :   
-
+ 
     Created Library : yepqc_viz-216   
-    Created Folder : 11758-Hht2   
-    Created History : yepqc_viz-216-11758-Hht2.001 with id ac1de5907b7143c1
+    Created Folder : 11758   
+    Created History : yepqc_viz-216-11758.001 with id 1cbd94dc2671daa5   
 
     Searching for the Filterd BAM file from Core Pipeline History :   
     FOUND BAM file: Filter SAM or BAM on data 14: bam  
-    Finished Copying De-Dup BAM file into the data library : 216
+    Finished Copying De-Dup BAM file into the data library : 216, 11758 
+  
 
     Retrieve dataset ids from libraries before uploading   
     Searching for generic libraries   
@@ -78,20 +79,23 @@ Terminal Output:
     Uploading GENERIC data for the sample : 11758  
     Uploaded generic datasets for sample : 11758  
 
-    Retrieving the workflow : yepQCVIZ_002  
+    Deleting Shared Libraries once copied to histories   
+    Deleted the Library with id : b4a9efd5c50010ba  
+
+    Retrieving the workflow : yepQCVIZ  
     Workflow details :  
 {u'deleted': False,
  u'id': u'3f5830403180d620',
- u'latest_workflow_uuid': u'be57b65c-4a78-459e-ae0c-0af5adb442eb',
+ u'latest_workflow_uuid': u'b134cc18-741c-48c5-9590-af9912507913',
  u'model_class': u'StoredWorkflow',
- u'name': u'yepQCVIZ_002',
+ u'name': u'yepQCVIZ',
  u'owner': u'svc-chipexo',
  u'published': False,
  u'tags': [],
  u'url': u'/api/workflows/3f5830403180d620'}
 
-    Retrieving the inputs and parameters for the Workflow : yepQCVIZ_002  
-    Extracted the RAW INPUT DICT and PARAMS DICT for : yepQCVIZ_002  
+    Retrieving the inputs and parameters for the Workflow : yepQCVIZ  
+    Extracted the RAW INPUT DICT and PARAMS DICT for : yepQCVIZ  
 
     Creating INPUTS and PARAMS for run : 216  
     sample : 11758  
@@ -100,12 +104,12 @@ Terminal Output:
     Starting Workflow invokations !   
     Starting Workflow for run : 216  
     Invoked Workflow for sample : 11758  
-    worflow_id : 4a56addbcc836c23
-    history_id : ac1de5907b7143c1
-    invoke_id : 5740756fbccce76c
-    update_time : 2018-09-28T22:31:49.446008  
+    worflow_id : 9fc1c2078b8ee907 
+    history_id : 1cbd94dc2671daa5 
+    invoke_id : 80f182b731e2cf36 
+    update_time : 2018-10-03T17:16:16.751203  
 
-    Creating the WorkflowInvokeFile (CSV)  
+    Creating the WorkflowInvokeFile (CSV)
 
 
 ```
