@@ -26,7 +26,7 @@ The Yeast Epigenome Project Quality Control &amp; Visualization GALAXY workflow.
 - Meme-suite (http://meme-suite.org/doc/download.html)
 - bedGraphToBigWig and bedToBigBed (http://hgdownload.soe.ucsc.edu/admin/exe/)
 
-_Installing Anaconda usually satisfies all the dependencies for most of the python scripts. pip is used to install bioblend. Make sure you have them installed before you run any of the scripts._
+_Installing Anaconda usually satisfies all the dependencies for most of the python scripts. pip is used to install bioblend, these scripts are using bioblend version(0.7.0). Make sure you have them installed before you run any of the scripts._
 
 > Meme-suite and UCSC utilities are used by downloadResults.py to create required datasets. Make sure these are available in the PATH. Read the entire scripts documentation before running them, dependencies and expected config files are explained in detail.
 
@@ -201,14 +201,14 @@ RUN_WORKFLOW = yepQCVIZ
 # Below are (key=value) corresponds to (inputLabel:datasetNameInHistory) for the workflow.
 # Hence these values are [CASE-SENSITIVE]
 
-# the experimental_bam (value) below is a place holder and it will be replaced with sample specific dataset name within the script before executing the workflow.
+# the experimental_bam and control_bam (value) below is a place holder and it will be replaced with sample specific dataset name within the script before executing the workflow.
 
 experimental_bam = filtered.bam
 control_bam = masterNoTag_20180928.bam
 background_model = sacCer3_background_model.txt
-exclude_regions = chexmix_exclude_180928.bed
+exclude_regions = yepChexmixExclude_190115.bed
 intersection_region = Merged_sectors_for_MEME_924.bed
-blacklist = guray_blacklist_yep_final.bed
+blacklist = ChexMix_Peak_Filter_List_190612.bed
 x_element_bedfile = XELEMENT_32_2018-07-31.bed
 centromere_bedfile = Cbf1_motif_at_Centromere_SORT_1000bp.bed
 genemidpoint_bedfile = GENEMID_5335_2018-07-31.bed
@@ -242,7 +242,7 @@ go_pol2_expression = Target,prot
 # list of galaxy history labels to check in order to download the corresponding png and datasets
 # These names are entered with the 'configure output' section in your GALAXY workflow editor.
 
-PNG_LIST = ['NFR','TSS','TES','GENEMID','EnrichedNFR','EnrichedTSS','EnrichedTES','CUT','SUT','XUT','EnrichedCUT','EnrichedSUT','EnrichedXUT','EnrichedFeatures','Format','Subsector','TRNA','X-ELEMENT','BoundFeatures','AllFeatures','ARS','MEME','Nucleosome','Transcription','CENTROMERE','Merge','Fasta','Create','ChExMix','Expand','FourColor','forwardStrand','reverseStrand']
+PNG_LIST = ['NFR','TSS','TES','GENEMID','EnrichedNFR','EnrichedTSS','EnrichedTES','CUT','SUT','XUT','EnrichedCUT','EnrichedSUT','EnrichedXUT','EnrichedFeatures','Format','Subsector','TRNA','X-ELEMENT','BoundFeatures','AllFeatures','ARS','MEME','Nucleosome','Transcription','CENTROMERE','Merge','Fasta','Create','Peaks_filtered','ChExMix','Expand','FourColor','forwardStrand','reverseStrand']
 
 ```
 
@@ -251,13 +251,14 @@ PNG_LIST = ['NFR','TSS','TES','GENEMID','EnrichedNFR','EnrichedTSS','EnrichedTES
 ```
 yepRunInfo file contents:
 
-    #RUN,SAMPLE,TARGET,HISTORYID,NOTAG,GENOME
-    300,17114,Lsm1,38c0950fb6b21ce5,masterNotag_20161128.bam,sacCer3_cegr
-    300,17115,Mbf1,23a1ee6b9374c61a,masterNotag_20161128.bam,sacCer3_cegr
-    300,17116,Asg1,2387d03a336686ee,masterNotag_20161128.bam,sacCer3_cegr
-    300,17117,Rif1,4326e44612443a1a,masterNotag_20161128.bam,sacCer3_cegr
-    300,17118,Nab2,b5357255c274b4c0,masterNotag_20161128.bam,sacCer3_cegr
-    300,17119,Rfa1,a890d357826ac24a,masterNotag_20161128.bam,sacCer3_cegr
+    #RUN,SAMPLE,TARGET,HISTORYID,NOTAG,GENOME,TREATMENT
+    271,15215,Ssl1,d12d5b60519b3ffd,masterNoTag_20180928.bam,sacCer3_cegr,
+    271,15216,Pho2,4ec1b03254ee8680,masterNoTag_20180928.bam,sacCer3_cegr,
+    271,15217,Rpt6,9f071edfc9cf1e78,masterNoTag_20180928.bam,sacCer3_cegr,
+    350,21070,Reb1,e8b9714067972508,masterNoTagHS_181126.bam,sacCer3_cegr,HS6
+    367,22525,Reb1,cafc28259219a486,masterNoTagHS_181126.bam,sacCer3_cegr,HS6
+    331,19390,Reb1,bed4667625c6c086,masterNoTagOX6_190513.bam,sacCer3_cegr,H2O2_6min
+    367,22540,Reb1,3453e4f78002fa33,masterNoTagOX6_190513.bam,sacCer3_cegr,OX
 
 ```
 - `workflowInfo.csv` is created by the `runYepQCVIZ.py` after invoking the workflow on all the samples. This is crucial for downloading the datasets.
